@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    /* ================================
+       CONFIGURACIÓN BASE DEL BACKEND
+       ================================ */
+
+    "target": "ES2020",                  // Versión estable de JS para Node moderno
+    "module": "commonjs",                // Sistema de módulos que usa Node + Express
+    "rootDir": "src",                    // Carpeta donde está el código fuente
+    "outDir": "dist",                    // Carpeta donde se genera el JS compilado
+
+    "moduleResolution": "node",          // Cómo resolver imports
+    "esModuleInterop": true,             // Permite usar imports de paquetes commonjs
+    "forceConsistentCasingInFileNames": true,
+
+    /* ================================
+       TIPADO ESTRICTO
+       ================================ */
+
+    "strict": true,                      // Modo estricto activado
+    "skipLibCheck": true,                // Ignora errores de tipos en node_modules
+    "resolveJsonModule": true,           // Permite importar JSON
+
+    /* ================================
+       MAPAS DE CÓDIGO PARA DEBUG
+       ================================ */
+
+    "sourceMap": true,
+
+    /* ================================
+       VELOCIDAD DE BUILD
+       ================================ */
+
+    "incremental": true
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}
