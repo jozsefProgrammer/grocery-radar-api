@@ -1,3 +1,4 @@
+import path from "path";
 import express from "express";
 import cors from "cors";
 
@@ -13,6 +14,10 @@ export function createApp() {
     app.use(cors());
     app.use(express.json({limit: "10mb"})); // body JSON
     app.use(express.urlencoded({ extended: true }));
+
+    // Archivos estáticos (para ver imágenes subidas en /files/...)
+    const uploadsPath = path.join(process.cwd(), "uploads");
+    app.use("/files", express.static(uploadsPath));
 
     // rutas principales
     app.use("/api", router);
