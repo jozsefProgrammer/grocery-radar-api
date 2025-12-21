@@ -6,6 +6,7 @@ import { Router } from "express";
 import { createReceipt, listReceipts } from "./receipts.controller";
 import { createReceiptFromUpload } from "./receipts.upload.controller";
 import { runMockOcr } from "./receipts.mock.controller";
+import { getReceiptItems } from "../receiptItems/receiptItems.controller";
 
 export const receiptsRouter = Router();
 
@@ -45,5 +46,7 @@ receiptsRouter.post(
     upload.single("file"), // el campo debe llamarse file
     createReceiptFromUpload,
 );
+
+receiptsRouter.get("/:id/items", getReceiptItems);
 
 receiptsRouter.post("/:id/mock-ocr", runMockOcr);
